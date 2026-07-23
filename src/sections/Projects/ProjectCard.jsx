@@ -44,23 +44,27 @@ export default function ProjectCard({
           <div className="project-card__overlay" />
 
           <div className="project-card__links">
-            <a
+            <motion.a
               href={project.github}
               target="_blank"
               rel="noopener noreferrer"
               className="project-card__link"
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.95 }}
             >
               <FaGithub />
-            </a>
+            </motion.a>
 
-            <a
+            <motion.a
               href={project.live}
               target="_blank"
               rel="noopener noreferrer"
               className="project-card__link"
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.95 }}
             >
               <FaExternalLinkAlt />
-            </a>
+            </motion.a>
           </div>
         </div>
 
@@ -81,14 +85,26 @@ export default function ProjectCard({
             {project.description}
           </p>
 
-          <ul className="project-card__features">
+          <motion.ul 
+            className="project-card__features"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={{
+              hidden: { opacity: 0 },
+              visible: { opacity: 1, transition: { staggerChildren: 0.1 } }
+            }}
+          >
             {project.features.map((feature) => (
-              <li key={feature}>
+              <motion.li 
+                key={feature}
+                variants={{ hidden: { opacity: 0, x: -10 }, visible: { opacity: 1, x: 0 } }}
+              >
                 <FaCheckCircle />
                 <span>{feature}</span>
-              </li>
+              </motion.li>
             ))}
-          </ul>
+          </motion.ul>
 
           <div className="project-card__tech">
             {project.tech.map((tech) => (
@@ -103,35 +119,41 @@ export default function ProjectCard({
 
           <div className="project-card__footer">
 
-            <button
+            <motion.button
               className="btn btn-ghost project-card__read"
               onClick={() => setOpen(true)}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
             >
               Read More
               <FaArrowRight />
-            </button>
+            </motion.button>
 
             <div className="project-card__actions">
 
-              <a
+              <motion.a
                 href={project.github}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-ghost"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
               >
                 <FaGithub />
                 Code
-              </a>
+              </motion.a>
 
-              <a
+              <motion.a
                 href={project.live}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-primary"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
               >
                 <FaExternalLinkAlt />
                 Live Demo
-              </a>
+              </motion.a>
 
             </div>
 

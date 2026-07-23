@@ -16,7 +16,13 @@ export default function Footer() {
 
   return (
     <footer className="footer">
-      <div className="container footer__inner">
+      <motion.div
+        className="container footer__inner"
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      >
         <div className="footer__top">
           <div className="footer__brand">
             <span className="footer__mark">DS</span>
@@ -35,16 +41,18 @@ export default function Footer() {
             {personalInfo.socials.map((social) => {
               const Icon = social.icon;
               return (
-                <a
+                <motion.a
                   key={social.id}
                   href={social.url}
                   target={social.url.startsWith('mailto:') ? undefined : '_blank'}
                   rel="noopener noreferrer"
                   className="footer__social"
                   aria-label={social.label}
+                  whileHover={{ scale: 1.1, rotate: 5 }}
+                  whileTap={{ scale: 0.95 }}
                 >
                   <Icon />
-                </a>
+                </motion.a>
               );
             })}
           </div>
@@ -57,7 +65,7 @@ export default function Footer() {
           </p>
           <p className="footer__hint">Designed & developed from scratch</p>
         </div>
-      </div>
+      </motion.div>
 
       <div className="footer__wordmark" aria-hidden="true">
         <span>SOORYA</span>

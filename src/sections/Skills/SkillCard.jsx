@@ -29,7 +29,7 @@ export default function SkillCard({ skill, index, isDragging }) {
     // Main Skill Card
     <motion.div
       className="skill-card"
-      whileHover={isDragging ? undefined : { rotate: 10, scale: 1.1 }}
+      whileHover={isDragging ? undefined : { y: -8, scale: 1.05 }}
       transition={{ type: 'spring', stiffness: 300, damping: 22 }}
     >
 

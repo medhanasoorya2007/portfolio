@@ -16,13 +16,17 @@ export default function App() {
 
         <Navbar />
 
-        <main>
+        <motion.main
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+        >
           <Hero />
           <About />
           <Skills />
           <Projects />
           <Contact />
-        </main>
+        </motion.main>
 
         <Footer />
       </AnimatePresence>

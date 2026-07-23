@@ -119,7 +119,12 @@ export default function Contact() {
                   </>
                 );
                 return (
-                  <li key={d.label} className="contact__detail">
+                  <motion.li 
+                    key={d.label} 
+                    className="contact__detail"
+                    whileHover={{ scale: 1.02, x: 5 }}
+                    transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                  >
                     {d.href ? (
                       <a href={d.href} className="contact__detail-link">
                         {content}
@@ -127,7 +132,7 @@ export default function Contact() {
                     ) : (
                       <div className="contact__detail-link">{content}</div>
                     )}
-                  </li>
+                  </motion.li>
                 );
               })}
             </ul>
@@ -136,16 +141,18 @@ export default function Contact() {
               {personalInfo.socials.map((s) => {
                 const Icon = s.icon;
                 return (
-                  <a
+                  <motion.a
                     key={s.id}
                     href={s.url}
                     target={s.url.startsWith('mailto:') ? undefined : '_blank'}
                     rel="noopener noreferrer"
                     className="contact__social"
                     aria-label={s.label}
+                    whileHover={{ scale: 1.1, rotate: 5 }}
+                    whileTap={{ scale: 0.95 }}
                   >
                     <Icon />
-                  </a>
+                  </motion.a>
                 );
               })}
             </div>
@@ -155,12 +162,19 @@ export default function Contact() {
             className="contact__form glass"
             onSubmit={handleSubmit}
             noValidate
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial="hidden"
+            whileInView="visible"
             viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            variants={{
+              hidden: { opacity: 0, x: 30 },
+              visible: { 
+                opacity: 1, 
+                x: 0,
+                transition: { duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1], staggerChildren: 0.1 }
+              }
+            }}
           >
-            <div className="contact__row">
+            <motion.div className="contact__row" variants={{ hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0 } }}>
               <label className="contact__field">
                 <span className="contact__label">Name</span>
                 <input
@@ -185,9 +199,9 @@ export default function Contact() {
                   required
                 />
               </label>
-            </div>
+            </motion.div>
 
-            <label className="contact__field">
+            <motion.label className="contact__field" variants={{ hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0 } }}>
               <span className="contact__label">Subject</span>
               <input
                 type="text"
@@ -197,9 +211,9 @@ export default function Contact() {
                 placeholder="What's this about?"
                 required
               />
-            </label>
+            </motion.label>
 
-            <label className="contact__field">
+            <motion.label className="contact__field" variants={{ hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0 } }}>
               <span className="contact__label">Message</span>
               <textarea
                 name="message"
@@ -209,7 +223,7 @@ export default function Contact() {
                 rows="5"
                 required
               />
-            </label>
+            </motion.label>
 
             <AnimatePresence>
               {error && (
@@ -224,10 +238,13 @@ export default function Contact() {
               )}
             </AnimatePresence>
 
-            <button
+            <motion.button
               type="submit"
               className="btn btn-primary btn-block contact__submit"
               disabled={status === 'sending'}
+              whileHover={status === 'sending' ? {} : { scale: 1.02 }}
+              whileTap={status === 'sending' ? {} : { scale: 0.98 }}
+              variants={{ hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0 } }}
             >
               {status === 'sending' ? (
                 <>
@@ -242,7 +259,7 @@ export default function Contact() {
                   <FaPaperPlane /> Send message
                 </>
               )}
-            </button>
+            </motion.button>
 
             {!isEmailjsConfigured() && (
               <p className="contact__note">

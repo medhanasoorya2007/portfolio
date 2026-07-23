@@ -97,13 +97,19 @@ export default function About() {
 
             <div className="about__what-i-build">
               <h3 className="about__section-subtitle">What I Build</h3>
-              <ul className="about__build-list">
+              <motion.ul 
+                className="about__build-list"
+                variants={containerVariants}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.3 }}
+              >
                 {whatIBuild.map((item, idx) => (
-                  <li key={idx}>
+                  <motion.li key={idx} variants={statVariants}>
                     <span className="about__check">✓</span> {item}
-                  </li>
+                  </motion.li>
                 ))}
-              </ul>
+              </motion.ul>
             </div>
 
             <div className="about__technologies">

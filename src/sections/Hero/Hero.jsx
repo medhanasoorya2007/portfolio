@@ -69,35 +69,41 @@ export default function Hero() {
           </motion.p>
 
           <motion.div variants={item} className="hero__actions">
-            <button
+            <motion.button
               className="btn btn-primary hero__btn"
               onClick={() => go("projects")}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
             >
               View Projects
               <FaArrowRight />
-            </button>
+            </motion.button>
 
-            <button
+            <motion.button
               className="btn btn-ghost hero__btn"
               onClick={() => go("contact")}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
             >
               Contact Me
               <FaEnvelope />
-            </button>
+            </motion.button>
           </motion.div>
 
           <motion.div variants={item} className="hero__socials">
             {personalInfo.socials.map(({ id, url, icon: Icon, label }) => (
-              <a
+              <motion.a
                 key={id}
                 href={url}
                 target={url.startsWith("mailto:") ? undefined : "_blank"}
                 rel="noopener noreferrer"
                 className="hero__social"
                 aria-label={label}
+                whileHover={{ scale: 1.1, rotate: 5 }}
+                whileTap={{ scale: 0.95 }}
               >
                 <Icon />
-              </a>
+              </motion.a>
             ))}
           </motion.div>
         </motion.div>

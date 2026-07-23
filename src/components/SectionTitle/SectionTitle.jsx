@@ -7,23 +7,42 @@ export default function SectionTitle({
   subtitle,
   align = "center",
 }) {
+  const container = {
+    hidden: { opacity: 0 },
+    show: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1,
+      },
+    },
+  };
+
+  const item = {
+    hidden: { opacity: 0, y: 20 },
+    show: { 
+      opacity: 1, 
+      y: 0,
+      transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] } 
+    },
+  };
+
   return (
     <motion.div
       className={`section-title section-title--${align}`}
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5 }}
+      variants={container}
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once: true, amount: 0.3 }}
     >
-      {eyebrow && <span className="eyebrow">{eyebrow}</span>}
+      {eyebrow && <motion.span variants={item} className="eyebrow">{eyebrow}</motion.span>}
 
-      <h2 className="section-title__heading">{title}</h2>
+      <motion.h2 variants={item} className="section-title__heading">{title}</motion.h2>
 
       {subtitle && (
-        <p className="section-title__subtitle">{subtitle}</p>
+        <motion.p variants={item} className="section-title__subtitle">{subtitle}</motion.p>
       )}
 
-      <span className="section-title__rule" aria-hidden="true" />
+      <motion.span variants={item} className="section-title__rule" aria-hidden="true" />
     </motion.div>
   );
 }

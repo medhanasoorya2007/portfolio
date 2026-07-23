@@ -26,9 +26,9 @@ export default function Navbar() {
     <>
       <motion.header
         className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`}
-        initial={{ opacity:0 }}
-        animate={{ opacity:1 }}
-        transition={{ duration: 0.6 }}
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
       >
         <div className="container navbar__inner">
           <button className="navbar__brand" onClick={() => go('home')} aria-label="Go to home">
@@ -38,22 +38,26 @@ export default function Navbar() {
 
           <nav className="navbar__nav">
             {NAV_LINKS.map((link) => (
-            <button
+            <motion.button
               key={link.id}
               className="navbar__link"
               onClick={() => go(link.id)}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
             >
               {link.label}
-            </button>
+            </motion.button>
             ))}
           </nav>
 
-          <button
+          <motion.button
             className="navbar__cta btn btn-primary"
             onClick={() => go('contact')}
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
           >
             Let&apos;s talk
-          </button>
+          </motion.button>
             {/* for mobile toggle menu */}
           <button
             className="navbar__toggle"
