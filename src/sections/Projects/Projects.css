@@ -1,0 +1,832 @@
+/* =====================================================
+   PROJECTS SECTION
+===================================================== */
+
+.projects {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-bg);
+}
+
+.projects__list {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  margin-top: 4rem;
+}
+
+/* =====================================================
+   FLOATING PREVIEW IMAGE
+===================================================== */
+
+.projects__preview {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 340px;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+
+  border-radius: var(--radius-xl);
+
+  border: 1px solid var(--color-border);
+
+  box-shadow: var(--shadow-lg);
+
+  pointer-events: none;
+
+  z-index: 999;
+
+  overflow: hidden;
+
+  background: var(--color-surface);
+
+  will-change: transform;
+}
+
+@media (max-width: 900px) {
+  .projects__preview {
+    display: none;
+  }
+}
+
+/* =====================================================
+   PROJECT CARD
+===================================================== */
+
+.project-card {
+  display: flex;
+  gap: 2rem;
+
+  align-items: stretch;
+
+  background: var(--color-surface);
+
+  border: 1px solid var(--color-border);
+
+  border-radius: var(--radius-xl);
+
+  overflow: hidden;
+
+  transition:
+    transform var(--transition),
+    border-color var(--transition),
+    box-shadow var(--transition);
+}
+
+.project-card:hover {
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-lg);
+}
+
+/* =====================================================
+   IMAGE
+===================================================== */
+
+.project-card__media {
+  position: relative;
+
+  width: 42%;
+
+  min-height: 320px;
+
+  overflow: hidden;
+
+  flex-shrink: 0;
+
+  background: var(--color-surface-2);
+}
+
+.project-card__img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  transition:
+    transform 0.7s var(--ease),
+    filter 0.6s var(--ease);
+
+  filter: brightness(.82);
+}
+
+.project-card:hover .project-card__img {
+  transform: scale(1.08);
+
+  filter: brightness(.95);
+}
+
+/* =====================================================
+   OVERLAY
+===================================================== */
+
+.project-card__overlay {
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(to top,
+      rgba(0, 0, 0, .78),
+      rgba(0, 0, 0, .18),
+      transparent);
+
+  pointer-events: none;
+}
+
+/* =====================================================
+   GITHUB + LIVE ICONS
+===================================================== */
+
+.project-card__links {
+  position: absolute;
+
+  top: 1rem;
+  right: 1rem;
+
+  display: flex;
+
+  gap: .7rem;
+
+  opacity: 0;
+
+  transform: translateY(-12px);
+
+  transition: var(--transition);
+}
+
+.project-card:hover .project-card__links {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.project-card__link {
+  width: 42px;
+  height: 42px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 12px;
+
+  color: var(--color-text);
+
+  background: rgba(0, 0, 0, .55);
+
+  backdrop-filter: blur(12px);
+
+  border: 1px solid rgba(255, 255, 255, .08);
+
+  transition: var(--transition-fast);
+}
+
+.project-card__link:hover {
+  background: var(--color-text);
+
+  color: var(--color-bg);
+
+  transform: translateY(-3px);
+}
+
+/* =====================================================
+   BODY
+===================================================== */
+
+.project-card__body {
+  flex: 1;
+
+  display: flex;
+
+  flex-direction: column;
+
+  padding: 2rem;
+}
+
+.project-card__head {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: flex-start;
+
+  gap: 1rem;
+
+  margin-bottom: 1rem;
+}
+
+.project-card__title {
+  font-size: 1.45rem;
+
+  font-weight: 600;
+
+  letter-spacing: -.03em;
+}
+
+.project-card__number {
+  font-size: .85rem;
+
+  color: var(--color-text-muted);
+
+  font-weight: 700;
+
+  letter-spacing: .18em;
+}
+
+.project-card__description {
+  color: var(--color-text-secondary);
+
+  line-height: 1.8;
+
+  margin-bottom: 1.4rem;
+}
+
+/* =====================================================
+   FEATURES
+===================================================== */
+
+.project-card__features {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: .75rem;
+
+  margin-bottom: 1.75rem;
+}
+
+.project-card__features li {
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: .8rem;
+
+  color: var(--color-text-secondary);
+
+  font-size: .94rem;
+
+  line-height: 1.6;
+}
+
+.project-card__features svg {
+  color: var(--color-success);
+
+  margin-top: .22rem;
+
+  flex-shrink: 0;
+}
+
+/* =====================================================
+   TECH STACK
+===================================================== */
+
+.project-card__tech {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: .65rem;
+
+  margin-bottom: 2rem;
+}
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.project-card__footer {
+  margin-top: auto;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  gap: 1.5rem;
+
+  flex-wrap: wrap;
+}
+
+/* =====================================================
+   READ MORE BUTTON
+===================================================== */
+
+.project-card__read {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: .65rem;
+}
+
+.project-card__read svg {
+  transition: transform .35s ease;
+}
+
+.project-card__read:hover svg {
+  transform: translateX(4px);
+}
+
+/* =====================================================
+   ACTION BUTTONS
+===================================================== */
+
+.project-card__actions {
+  display: flex;
+
+  gap: .85rem;
+
+  flex-wrap: wrap;
+}
+
+.project-card__actions .btn {
+  min-width: 145px;
+
+  justify-content: center;
+}
+
+/* =====================================================
+   PROJECT MODAL
+===================================================== */
+
+.project-modal {
+  position: fixed;
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 2rem;
+
+  background: rgba(8, 8, 8, 0.72);
+  backdrop-filter: blur(10px);
+
+  z-index: 1000;
+}
+
+/* =====================================================
+   MODAL CARD
+===================================================== */
+
+.project-modal__card {
+  position: relative;
+
+  width: min(920px, 100%);
+  max-height: 90vh;
+
+  overflow-y: auto;
+
+  background: var(--color-surface);
+
+  border: 1px solid var(--color-border);
+
+  border-radius: var(--radius-xl);
+
+  box-shadow: var(--shadow-lg);
+
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
+
+.project-modal__card::-webkit-scrollbar {
+  width: 8px;
+}
+
+.project-modal__card::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.project-modal__card::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 999px;
+}
+
+/* =====================================================
+   CLOSE BUTTON
+===================================================== */
+
+.project-modal__close {
+  position: absolute;
+
+  top: 1rem;
+  right: 1rem;
+
+  width: 44px;
+  height: 44px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 12px;
+
+  color: var(--color-text);
+
+  background: rgba(12, 12, 12, 0.75);
+
+  backdrop-filter: blur(12px);
+
+  border: 1px solid rgba(255, 255, 255, .08);
+
+  transition: var(--transition-fast);
+
+  z-index: 5;
+}
+
+.project-modal__close:hover {
+  background: var(--color-text);
+  color: var(--color-bg);
+
+  transform: rotate(90deg);
+}
+
+/* =====================================================
+   IMAGE
+===================================================== */
+
+.project-modal__image {
+  position: relative;
+
+  width: 100%;
+  aspect-ratio: 16 / 9;
+
+  overflow: hidden;
+
+  border-bottom: 1px solid var(--color-border);
+
+  background: var(--color-surface-2);
+}
+
+.project-modal__image img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  transition: transform .8s var(--ease);
+}
+
+.project-modal__card:hover .project-modal__image img {
+  transform: scale(1.04);
+}
+
+/* =====================================================
+   CONTENT
+===================================================== */
+
+.project-modal__content {
+  padding: 2rem;
+}
+
+.project-modal__title {
+  font-size: 2rem;
+
+  font-weight: 700;
+
+  letter-spacing: -.03em;
+
+  margin-bottom: 1rem;
+}
+
+.project-modal__description {
+  color: var(--color-text-secondary);
+
+  line-height: 1.9;
+
+  margin-bottom: 1.5rem;
+}
+
+.project-modal__paragraph {
+  color: var(--color-text-secondary);
+
+  line-height: 1.9;
+
+  margin-bottom: 1rem;
+}
+
+/* =====================================================
+   SECTIONS
+===================================================== */
+
+.project-modal__section {
+  margin-top: 2rem;
+}
+
+.project-modal__section h4 {
+  font-size: 1rem;
+
+  font-weight: 600;
+
+  margin-bottom: 1rem;
+
+  color: var(--color-text);
+}
+
+/* =====================================================
+   FEATURES
+===================================================== */
+
+.project-modal__features {
+  display: flex;
+  flex-direction: column;
+
+  gap: .85rem;
+}
+
+.project-modal__features li {
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: .75rem;
+
+  color: var(--color-text-secondary);
+
+  line-height: 1.7;
+}
+
+.project-modal__features svg {
+  color: var(--color-success);
+
+  margin-top: .25rem;
+
+  flex-shrink: 0;
+}
+
+/* =====================================================
+   TECH STACK
+===================================================== */
+
+.project-modal__tech {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: .7rem;
+}
+
+/* =====================================================
+   ACTION BUTTONS
+===================================================== */
+
+.project-modal__actions {
+  display: flex;
+
+  gap: 1rem;
+
+  flex-wrap: wrap;
+
+  margin-top: 2.5rem;
+}
+
+.project-modal__actions .btn {
+  min-width: 170px;
+
+  justify-content: center;
+}
+
+/* =====================================================
+   SUBTLE ENTRANCE EFFECT
+===================================================== */
+
+.project-modal__card::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  pointer-events: none;
+
+  border-radius: inherit;
+
+  background:
+    linear-gradient(135deg,
+      rgba(255, 255, 255, .04),
+      transparent 30%);
+
+  opacity: .8;
+}
+
+/* =====================================================
+   FOCUS STATES
+===================================================== */
+
+.project-modal__close:focus-visible,
+.project-modal__actions .btn:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 3px;
+}
+
+/* =====================================================
+   RESPONSIVE - LARGE TABLETS
+===================================================== */
+
+@media (max-width: 1100px) {
+
+  .project-card {
+    gap: 1.5rem;
+  }
+
+  .project-card__body {
+    padding: 1.75rem;
+  }
+
+  .project-modal__card {
+    width: min(760px, 100%);
+  }
+
+}
+
+/* =====================================================
+   RESPONSIVE - TABLETS
+===================================================== */
+
+@media (max-width: 900px) {
+
+  .project-card {
+    flex-direction: column;
+  }
+
+  .project-card__media {
+    width: 100%;
+    min-height: 280px;
+  }
+
+  .project-card__body {
+    padding: 1.6rem;
+  }
+
+  .project-card__footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .project-card__actions {
+    width: 100%;
+  }
+
+  .project-card__actions .btn,
+  .project-card__read {
+    width: 100%;
+  }
+
+  .project-modal {
+    padding: 1rem;
+  }
+
+  .project-modal__card {
+    width: 100%;
+    max-height: 92vh;
+  }
+
+  .project-modal__content {
+    padding: 1.6rem;
+  }
+
+  .project-modal__title {
+    font-size: 1.7rem;
+  }
+
+}
+
+/* =====================================================
+   RESPONSIVE - MOBILE
+===================================================== */
+
+@media (max-width: 640px) {
+
+  .projects__list {
+    gap: 1.5rem;
+  }
+
+  .project-card__media {
+    min-height: 220px;
+  }
+
+  .project-card__body {
+    padding: 1.25rem;
+  }
+
+  .project-card__title {
+    font-size: 1.2rem;
+  }
+
+  .project-card__description {
+    font-size: .92rem;
+  }
+
+  .project-card__number {
+    display: none;
+  }
+
+  .project-card__features {
+    gap: .65rem;
+  }
+
+  .project-card__features li {
+    font-size: .9rem;
+  }
+
+  .project-card__tech {
+    margin-bottom: 1.5rem;
+  }
+
+  .project-modal__content {
+    padding: 1.25rem;
+  }
+
+  .project-modal__title {
+    font-size: 1.45rem;
+  }
+
+  .project-modal__description,
+  .project-modal__paragraph {
+    font-size: .95rem;
+  }
+
+  .project-modal__actions {
+    flex-direction: column;
+  }
+
+  .project-modal__actions .btn {
+    width: 100%;
+  }
+
+}
+
+/* =====================================================
+   SMALL MOBILE
+===================================================== */
+
+@media (max-width: 480px) {
+
+  .project-card__media {
+    min-height: 190px;
+  }
+
+  .project-card__head {
+    flex-direction: column;
+    gap: .5rem;
+  }
+
+  .project-card__links {
+    top: .75rem;
+    right: .75rem;
+  }
+
+  .project-card__link {
+    width: 38px;
+    height: 38px;
+  }
+
+  .project-modal__close {
+    width: 40px;
+    height: 40px;
+  }
+
+}
+
+/* =====================================================
+   HOVER DEVICES ONLY
+===================================================== */
+
+@media (hover: hover) {
+
+  .project-card:hover {
+    transform: translateY(-6px);
+  }
+
+}
+
+/* =====================================================
+   TOUCH DEVICES
+===================================================== */
+
+@media (hover: none) {
+
+  .project-card__links {
+    opacity: 1;
+    transform: none;
+  }
+
+}
+
+/* =====================================================
+   REDUCED MOTION
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .projects__preview {
+    display: none;
+  }
+
+}

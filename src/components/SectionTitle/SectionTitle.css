@@ -1,0 +1,30 @@
+.section-title {
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  text-align: center;
+}
+
+.section-title__heading {
+  margin-top: 1rem;
+  font-size: var(--fs-h1);
+  letter-spacing: -0.03em;
+}
+
+.section-title__subtitle {
+  margin: 1rem auto 0;
+  max-width: 560px;
+  font-size: var(--fs-lead);
+  color: var(--color-text-secondary);
+}
+
+.section-title__rule {
+  width: 56px;
+  height: 2px;
+  margin: 1.75rem auto 0;
+  border-radius: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-border-strong),
+    transparent
+  );
+}

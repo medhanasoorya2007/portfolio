@@ -1,0 +1,211 @@
+.contact {
+  position: relative;
+  background: var(--color-bg);
+  overflow: hidden;
+}
+
+.contact__bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 50% 40% at 70% 20%,
+    rgba(34, 197, 94, 0.06),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.contact__grid {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+  position: relative;
+  z-index: 2;
+}
+
+/* ---------- Info ---------- */
+.contact__info-title {
+  font-size: var(--fs-h3);
+  margin-bottom: 1rem;
+}
+
+.contact__info-text {
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+  margin-bottom: 2.25rem;
+  max-width: 420px;
+}
+
+.contact__details {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-bottom: 2.25rem;
+}
+
+.contact__detail-link {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  transition: opacity var(--transition-fast);
+}
+a.contact__detail-link:hover {
+  opacity: 0.7;
+}
+
+.contact__detail-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.contact__detail-label {
+  display: block;
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.contact__detail-value {
+  display: block;
+  font-size: var(--fs-sm);
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-weight: 500;
+  margin-top: 0.15rem;
+}
+
+.contact__socials {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.contact__social {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  font-size: 1rem;
+  transition: var(--transition-fast);
+}
+.contact__social:hover {
+  color: var(--color-text);
+  border-color: var(--color-border-strong);
+  background: var(--color-hover);
+  transform: translateY(-3px);
+}
+
+/* ---------- Form ---------- */
+.contact__form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border);
+}
+
+.contact__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.contact__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.contact__label {
+  font-size: var(--fs-xs);
+  font-family: var(--font-heading);
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.contact__form input,
+.contact__form textarea {
+  width: 100%;
+  padding: 0.95rem 1.1rem;
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  resize: vertical;
+}
+.contact__form input::placeholder,
+.contact__form textarea::placeholder {
+  color: var(--color-text-muted);
+}
+.contact__form input:focus,
+.contact__form textarea:focus {
+  outline: none;
+  border-color: var(--color-text-muted);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.06);
+}
+
+.contact__error {
+  color: #f87171;
+  font-size: var(--fs-sm);
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-md);
+  background: rgba(248, 113, 113, 0.08);
+  border: 1px solid rgba(248, 113, 113, 0.2);
+  overflow: hidden;
+}
+
+.contact__submit {
+  margin-top: 0.5rem;
+  padding: 1rem;
+  font-size: 0.95rem;
+}
+.contact__submit:disabled {
+  opacity: 0.75;
+  cursor: not-allowed;
+}
+
+.contact__note {
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+.contact__note code {
+  font-family: var(--font-body);
+  color: var(--color-text-secondary);
+  background: var(--color-hover);
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 860px) {
+  .contact__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact__row {
+    grid-template-columns: 1fr;
+  }
+}
