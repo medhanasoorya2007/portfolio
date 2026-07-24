@@ -35,7 +35,7 @@ export const projects = [
     ],
 
     github: 'https://github.com/medhanasoorya2007/Expense-tracker',
-    live: "https://expense-tracker-frontend-rho-seven.vercel.app/login",
+    live: "https://expenseflow-plus.vercel.app/",
   },
 
   {
@@ -68,6 +68,6 @@ export const projects = [
     ],
 
     github: "https://github.com/medhanasoorya2007/portfolio",
-    live: "",
+    live: "https://medhanasoorya-portfolio.vercel.app/",
   },
 ];
