@@ -24,8 +24,8 @@ export const personalInfo = {
     },
   },
   stats: [
-    { id: 'projects', label: 'Projects', value: 24, suffix: '+' },
-    { id: 'dsa', label: 'DSA Problems', value: 480, suffix: '+' },
+    { id: 'projects', label: 'Projects', value: 2, suffix: '+' },
+    { id: 'dsa', label: 'DSA Problems', value: 100, suffix: '+' },
     { id: 'tech', label: 'Technologies', value: 18, suffix: '+' },
     { id: 'learning', label: 'Currently Learning', value: 1, suffix: '', isStatic: true },
   ],

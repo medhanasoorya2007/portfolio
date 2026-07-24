@@ -7,7 +7,6 @@ import {
   FaCheckCircle,
 } from "react-icons/fa";
 
-import ProjectDetails from "./ProjectDetails";
 
 export default function ProjectCard({
   project,
@@ -85,7 +84,7 @@ export default function ProjectCard({
             {project.description}
           </p>
 
-          <motion.ul 
+          <motion.ul
             className="project-card__features"
             initial="hidden"
             whileInView="visible"
@@ -96,7 +95,7 @@ export default function ProjectCard({
             }}
           >
             {project.features.map((feature) => (
-              <motion.li 
+              <motion.li
                 key={feature}
                 variants={{ hidden: { opacity: 0, x: -10 }, visible: { opacity: 1, x: 0 } }}
               >
@@ -162,12 +161,7 @@ export default function ProjectCard({
         </div>
       </motion.article>
 
-      {open && (
-        <ProjectDetails
-          project={project}
-          closeModal={() => setOpen(false)}
-        />
-      )}
+
     </>
   );
 }
