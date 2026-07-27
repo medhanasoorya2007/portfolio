@@ -22,18 +22,19 @@ export default function Contact() {
   const [error, setError] = useState('');
 
   const update = (e) => {
-    setForm((prevForm) => (
-      {
-        ...prevForm, [e.target.name]: e.target.value
-      }
-    ));
+    setForm((prevForm) => ({
+      ...prevForm,
+      [e.target.name]: e.target.value,
+    }));
   };
 
   const validate = () => {
     if (!form.name.trim()) return 'Please enter your name.';
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) return 'Please enter a valid email.';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email))
+      return 'Please enter a valid email.';
     if (!form.subject.trim()) return 'Please add a subject.';
-    if (form.message.trim().length < 10) return 'Message should be at least 10 characters.';
+    if (form.message.trim().length < 10)
+      return 'Message should be at least 10 characters.';
     return '';
   };
 
@@ -47,7 +48,7 @@ export default function Contact() {
     }
 
     try {
-      setStatus("sending");
+      setStatus('sending');
 
       await emailjs.send(
         EMAILJS.serviceId,
@@ -63,20 +64,34 @@ export default function Contact() {
       );
 
       setForm(initial);
-      setStatus("sent");
-
+      setStatus('sent');
     } catch (error) {
-      console.error("EmailJS Error:", error);
+      console.error('EmailJS Error:', error);
 
-      setStatus("error");
-      setError(error.text || error.message || "Failed to send your message.");
+      setStatus('error');
+      setError(error.text || error.message || 'Failed to send your message.');
     }
   };
 
   const details = [
-    { icon: FaEnvelope, label: 'Email', value: personalInfo.email, href: `mailto:${personalInfo.email}` },
-    { icon: FaPhoneAlt, label: 'Phone', value: personalInfo.phone, href: `tel:${personalInfo.phone.replace(/[^+\d]/g, '')}` },
-    { icon: FaMapMarkerAlt, label: 'Location', value: personalInfo.location, href: null },
+    {
+      icon: FaEnvelope,
+      label: 'Email',
+      value: personalInfo.email,
+      href: `mailto:${personalInfo.email}`,
+    },
+    {
+      icon: FaPhoneAlt,
+      label: 'Phone',
+      value: personalInfo.phone,
+      href: `tel:${personalInfo.phone.replace(/[^+\d]/g, '')}`,
+    },
+    {
+      icon: FaMapMarkerAlt,
+      label: 'Location',
+      value: personalInfo.location,
+      href: null,
+    },
   ];
 
   return (
@@ -100,8 +115,10 @@ export default function Contact() {
           >
             <h3 className="contact__info-title">Get in touch</h3>
             <p className="contact__info-text">
-              I build clean, scalable web applications with the MERN Stack and enjoy applying AI/ML to solve meaningful problems.
-              If my experience aligns with your team or project, I'd be happy to connect.
+              I build clean, scalable web applications with the MERN Stack and
+              enjoy applying AI/ML to solve meaningful problems. If my
+              experience aligns with your team or project, I'd be happy to
+              connect.
             </p>
 
             <ul className="contact__details">
@@ -119,11 +136,11 @@ export default function Contact() {
                   </>
                 );
                 return (
-                  <motion.li 
-                    key={d.label} 
+                  <motion.li
+                    key={d.label}
                     className="contact__detail"
                     whileHover={{ scale: 1.02, x: 5 }}
-                    transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                    transition={{ type: 'spring', stiffness: 300, damping: 20 }}
                   >
                     {d.href ? (
                       <a href={d.href} className="contact__detail-link">
@@ -167,14 +184,25 @@ export default function Contact() {
             viewport={{ once: true, amount: 0.3 }}
             variants={{
               hidden: { opacity: 0, x: 30 },
-              visible: { 
-                opacity: 1, 
+              visible: {
+                opacity: 1,
                 x: 0,
-                transition: { duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1], staggerChildren: 0.1 }
-              }
+                transition: {
+                  duration: 0.7,
+                  delay: 0.1,
+                  ease: [0.22, 1, 0.36, 1],
+                  staggerChildren: 0.1,
+                },
+              },
             }}
           >
-            <motion.div className="contact__row" variants={{ hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0 } }}>
+            <motion.div
+              className="contact__row"
+              variants={{
+                hidden: { opacity: 0, y: 10 },
+                visible: { opacity: 1, y: 0 },
+              }}
+            >
               <label className="contact__field">
                 <span className="contact__label">Name</span>
                 <input
@@ -201,7 +229,13 @@ export default function Contact() {
               </label>
             </motion.div>
 
-            <motion.label className="contact__field" variants={{ hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0 } }}>
+            <motion.label
+              className="contact__field"
+              variants={{
+                hidden: { opacity: 0, y: 10 },
+                visible: { opacity: 1, y: 0 },
+              }}
+            >
               <span className="contact__label">Subject</span>
               <input
                 type="text"
@@ -213,7 +247,13 @@ export default function Contact() {
               />
             </motion.label>
 
-            <motion.label className="contact__field" variants={{ hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0 } }}>
+            <motion.label
+              className="contact__field"
+              variants={{
+                hidden: { opacity: 0, y: 10 },
+                visible: { opacity: 1, y: 0 },
+              }}
+            >
               <span className="contact__label">Message</span>
               <textarea
                 name="message"
@@ -244,7 +284,10 @@ export default function Contact() {
               disabled={status === 'sending'}
               whileHover={status === 'sending' ? {} : { scale: 1.02 }}
               whileTap={status === 'sending' ? {} : { scale: 0.98 }}
-              variants={{ hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0 } }}
+              variants={{
+                hidden: { opacity: 0, y: 10 },
+                visible: { opacity: 1, y: 0 },
+              }}
             >
               {status === 'sending' ? (
                 <>

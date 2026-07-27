@@ -150,7 +150,9 @@ a.contact__detail-link:hover {
   font-family: var(--font-body);
   font-size: var(--fs-sm);
   line-height: 1.6;
-  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
   resize: vertical;
 }
 .contact__form input::placeholder,

@@ -13,7 +13,6 @@ export default function Footer() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-
   return (
     <footer className="footer">
       <motion.div
@@ -31,12 +30,9 @@ export default function Footer() {
               <p className="footer__role">{personalInfo.role}</p>
             </div>
           </div>
-
         </div>
 
         <div className="footer__mid">
-         
-
           <div className="footer__socials">
             {personalInfo.socials.map((social) => {
               const Icon = social.icon;
@@ -44,7 +40,9 @@ export default function Footer() {
                 <motion.a
                   key={social.id}
                   href={social.url}
-                  target={social.url.startsWith('mailto:') ? undefined : '_blank'}
+                  target={
+                    social.url.startsWith('mailto:') ? undefined : '_blank'
+                  }
                   rel="noopener noreferrer"
                   className="footer__social"
                   aria-label={social.label}

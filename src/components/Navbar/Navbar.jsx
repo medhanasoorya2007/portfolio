@@ -6,7 +6,6 @@ import { personalInfo } from '../../data/personalInfo.js';
 import './Navbar.css';
 
 export default function Navbar() {
-
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -31,22 +30,26 @@ export default function Navbar() {
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
       >
         <div className="container navbar__inner">
-          <button className="navbar__brand" onClick={() => go('home')} aria-label="Go to home">
+          <button
+            className="navbar__brand"
+            onClick={() => go('home')}
+            aria-label="Go to home"
+          >
             <span className="navbar__brand-mark">DS</span>
             <span className="navbar__brand-name">{personalInfo.name}</span>
           </button>
 
           <nav className="navbar__nav">
             {NAV_LINKS.map((link) => (
-            <motion.button
-              key={link.id}
-              className="navbar__link"
-              onClick={() => go(link.id)}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              {link.label}
-            </motion.button>
+              <motion.button
+                key={link.id}
+                className="navbar__link"
+                onClick={() => go(link.id)}
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+              >
+                {link.label}
+              </motion.button>
             ))}
           </nav>
 
@@ -58,7 +61,7 @@ export default function Navbar() {
           >
             Let&apos;s talk
           </motion.button>
-            {/* for mobile toggle menu */}
+          {/* for mobile toggle menu */}
           <button
             className="navbar__toggle"
             onClick={() => setOpen((prev) => !prev)}

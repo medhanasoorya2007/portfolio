@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import './About.css';
-import { personalInfo } from "../../data/personalInfo.js";
-import { marqueeTech } from "../../data/skillsInfo.js";
+import { personalInfo } from '../../data/personalInfo.js';
+import { marqueeTech } from '../../data/skillsInfo.js';
 import SectionTitle from '../../components/SectionTitle/SectionTitle.jsx';
 
 const whatIBuild = [
@@ -12,7 +12,6 @@ const whatIBuild = [
   'Scalable Backend Systems',
   'Problem Solving',
 ];
-
 
 export default function About() {
   const containerVariants = {
@@ -33,12 +32,8 @@ export default function About() {
   return (
     <section id="about" className="section about">
       <div className="container">
-        <SectionTitle
-          eyebrow="About"
-          title="About Me"
-        />
+        <SectionTitle eyebrow="About" title="About Me" />
         <div className="about__layout">
-
           {/* Left Column */}
           <motion.div
             className="about__left"
@@ -60,7 +55,10 @@ export default function About() {
                   className="about__stat-item"
                   variants={statVariants}
                 >
-                  <div className="about__stat-value">{stat.value}{stat.suffix}</div>
+                  <div className="about__stat-value">
+                    {stat.value}
+                    {stat.suffix}
+                  </div>
                   <div className="about__stat-label">{stat.label}</div>
                 </motion.div>
               ))}
@@ -73,9 +71,15 @@ export default function About() {
               whileHover={{ y: -3 }}
               transition={{ duration: 0.3 }}
             >
-              <h4 className="about__edu-title">{personalInfo.about.education.degree}</h4>
-              <h5 className="about__edu-degree">{personalInfo.about.education.school}</h5>
-              <p className="about__edu-period">{personalInfo.about.education.period}</p>
+              <h4 className="about__edu-title">
+                {personalInfo.about.education.degree}
+              </h4>
+              <h5 className="about__edu-degree">
+                {personalInfo.about.education.school}
+              </h5>
+              <p className="about__edu-period">
+                {personalInfo.about.education.period}
+              </p>
             </motion.div>
           </motion.div>
 
@@ -92,12 +96,15 @@ export default function About() {
             </h2>
 
             <p className="about__description">
-              I build modern web applications with the MERN Stack and explore AI/ML to create intelligent, scalable solutions. I enjoy transforming ideas into clean, efficient software with a strong focus on performance, usability, and continuous learning.
+              I build modern web applications with the MERN Stack and explore
+              AI/ML to create intelligent, scalable solutions. I enjoy
+              transforming ideas into clean, efficient software with a strong
+              focus on performance, usability, and continuous learning.
             </p>
 
             <div className="about__what-i-build">
               <h3 className="about__section-subtitle">What I Build</h3>
-              <motion.ul 
+              <motion.ul
                 className="about__build-list"
                 variants={containerVariants}
                 initial="hidden"
@@ -128,7 +135,6 @@ export default function About() {
               </div>
             </div>
           </motion.div>
-
         </div>
       </div>
     </section>

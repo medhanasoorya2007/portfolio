@@ -8,9 +8,11 @@
 .skills__bg {
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse 60% 50% at 50% 30%,
-      rgba(255, 255, 255, 0.03),
-      transparent 70%);
+  background: radial-gradient(
+    ellipse 60% 50% at 50% 30%,
+    rgba(255, 255, 255, 0.03),
+    transparent 70%
+  );
   pointer-events: none;
 }
 
@@ -62,7 +64,8 @@
 }
 
 .skill-card:hover {
-  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.6),
+  box-shadow:
+    0 28px 70px rgba(0, 0, 0, 0.6),
     0 0 0 1px rgba(0, 0, 0, 0.05);
 }
 
@@ -195,16 +198,20 @@
   border-top: 1px solid var(--color-border);
   border-bottom: 1px solid var(--color-border);
   overflow: hidden;
-  mask-image: linear-gradient(90deg,
-      transparent,
-      #000 12%,
-      #000 88%,
-      transparent);
-  -webkit-mask-image: linear-gradient(90deg,
-      transparent,
-      #000 12%,
-      #000 88%,
-      transparent);
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 12%,
+    #000 88%,
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 12%,
+    #000 88%,
+    transparent
+  );
 }
 
 .skills__marquee-track {
@@ -226,7 +233,9 @@
   display: inline-flex;
   align-items: center;
   gap: 2rem;
-  transition: color 0.3s var(--ease), -webkit-text-stroke-color 0.3s var(--ease);
+  transition:
+    color 0.3s var(--ease),
+    -webkit-text-stroke-color 0.3s var(--ease);
 }
 
 .skills__marquee-item:hover {

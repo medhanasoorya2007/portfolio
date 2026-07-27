@@ -35,7 +35,8 @@ export default function SkillCarousel({ skills }) {
 
   const step = (dir) => {
     const target = x.get() + dir * 320;
-    const wrapped = target <= -widthRef.current ? target + widthRef.current : target;
+    const wrapped =
+      target <= -widthRef.current ? target + widthRef.current : target;
     const final = wrapped > 0 ? wrapped - widthRef.current : wrapped;
     x.set(final);
   };

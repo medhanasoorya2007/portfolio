@@ -3,7 +3,6 @@ import { useEffect } from 'react';
 import './Skills.css';
 
 export default function SkillCard({ skill, index, isDragging }) {
-
   // Motion value used to animate the progress bar
   const progress = useMotionValue(0);
 
@@ -32,10 +31,8 @@ export default function SkillCard({ skill, index, isDragging }) {
       whileHover={isDragging ? undefined : { y: -8, scale: 1.05 }}
       transition={{ type: 'spring', stiffness: 300, damping: 22 }}
     >
-
       {/* Top Section (Icon + Card Number) */}
       <div className="skill-card__top">
-
         {/* Skill Icon */}
         <motion.div
           className="skill-card__icon"
@@ -53,18 +50,12 @@ export default function SkillCard({ skill, index, isDragging }) {
       </div>
 
       {/* Skill Name */}
-      <h3 className="skill-card__name">
-        {skill.name}
-      </h3>
+      <h3 className="skill-card__name">{skill.name}</h3>
 
       {/* Progress Bar */}
       <div className="skill-card__progress">
-        <motion.div
-          className="skill-card__progress-fill"
-          style={{ width }}
-        />
+        <motion.div className="skill-card__progress-fill" style={{ width }} />
       </div>
-
     </motion.div>
   );
 }

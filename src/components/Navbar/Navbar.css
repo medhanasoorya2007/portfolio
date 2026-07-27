@@ -33,7 +33,7 @@
   font-family: var(--font-heading);
   font-weight: 600;
   color: var(--color-text);
-   transition: transform .3s ease;
+  transition: transform 0.3s ease;
 }
 .navbar__brand:hover {
   transform: scale(0.98);
@@ -76,14 +76,15 @@
   color: var(--color-text-secondary);
   border-radius: var(--radius-full);
   z-index: 1;
-  transition: color .3s ease, transform .3s ease;
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease;
 }
 
 .navbar__link:hover {
   color: var(--color-text);
   transform: translateY(-1px);
 }
-
 
 .navbar__cta {
   padding: 0.65rem 1.25rem;
@@ -128,14 +129,15 @@
   font-size: clamp(2rem, 9vw, 3.5rem);
   font-weight: 600;
   color: var(--color-text);
-  transition: transform .3s ease, opacity .3s ease;
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease;
 }
 
-.navbar__mobile-link:hover{
-    transform: translateX(8px);
-    opacity:.8;
+.navbar__mobile-link:hover {
+  transform: translateX(8px);
+  opacity: 0.8;
 }
-
 
 /* ---------- Responsive ---------- */
 @media (max-width: 860px) {

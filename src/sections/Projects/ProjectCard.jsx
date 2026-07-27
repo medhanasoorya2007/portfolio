@@ -1,18 +1,13 @@
-import { useState } from "react";
-import { motion } from "framer-motion";
+import { useState } from 'react';
+import { motion } from 'framer-motion';
 import {
   FaGithub,
   FaExternalLinkAlt,
   FaArrowRight,
   FaCheckCircle,
-} from "react-icons/fa";
+} from 'react-icons/fa';
 
-
-export default function ProjectCard({
-  project,
-  index,
-  setPreview,
-}) {
+export default function ProjectCard({ project, index, setPreview }) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -69,20 +64,15 @@ export default function ProjectCard({
 
         {/* Body */}
         <div className="project-card__body">
-
           <div className="project-card__head">
-            <h3 className="project-card__title">
-              {project.title}
-            </h3>
+            <h3 className="project-card__title">{project.title}</h3>
 
             <span className="project-card__number">
-              {String(index + 1).padStart(2, "0")}
+              {String(index + 1).padStart(2, '0')}
             </span>
           </div>
 
-          <p className="project-card__description">
-            {project.description}
-          </p>
+          <p className="project-card__description">{project.description}</p>
 
           <motion.ul
             className="project-card__features"
@@ -91,13 +81,16 @@ export default function ProjectCard({
             viewport={{ once: true }}
             variants={{
               hidden: { opacity: 0 },
-              visible: { opacity: 1, transition: { staggerChildren: 0.1 } }
+              visible: { opacity: 1, transition: { staggerChildren: 0.1 } },
             }}
           >
             {project.features.map((feature) => (
               <motion.li
                 key={feature}
-                variants={{ hidden: { opacity: 0, x: -10 }, visible: { opacity: 1, x: 0 } }}
+                variants={{
+                  hidden: { opacity: 0, x: -10 },
+                  visible: { opacity: 1, x: 0 },
+                }}
               >
                 <FaCheckCircle />
                 <span>{feature}</span>
@@ -107,17 +100,13 @@ export default function ProjectCard({
 
           <div className="project-card__tech">
             {project.tech.map((tech) => (
-              <span
-                key={tech}
-                className="chip"
-              >
+              <span key={tech} className="chip">
                 {tech}
               </span>
             ))}
           </div>
 
           <div className="project-card__footer">
-
             <motion.button
               className="btn btn-ghost project-card__read"
               onClick={() => setOpen(true)}
@@ -129,7 +118,6 @@ export default function ProjectCard({
             </motion.button>
 
             <div className="project-card__actions">
-
               <motion.a
                 href={project.github}
                 target="_blank"
@@ -153,15 +141,10 @@ export default function ProjectCard({
                 <FaExternalLinkAlt />
                 Live Demo
               </motion.a>
-
             </div>
-
           </div>
-
         </div>
       </motion.article>
-
-
     </>
   );
 }

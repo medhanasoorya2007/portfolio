@@ -1,11 +1,11 @@
-import { useState } from "react";
-import { motion, useMotionValue, useSpring } from "framer-motion";
+import { useState } from 'react';
+import { motion, useMotionValue, useSpring } from 'framer-motion';
 
-import SectionTitle from "../../components/SectionTitle/SectionTitle";
-import ProjectCard from "./ProjectCard";
-import { projects } from "../../data/projectsInfo";
+import SectionTitle from '../../components/SectionTitle/SectionTitle';
+import ProjectCard from './ProjectCard';
+import { projects } from '../../data/projectsInfo';
 
-import "./Projects.css";
+import './Projects.css';
 
 export default function Projects() {
   const [preview, setPreview] = useState(null);

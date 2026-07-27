@@ -1,7 +1,7 @@
-import { motion } from "framer-motion";
-import { FaArrowRight, FaEnvelope } from "react-icons/fa";
-import { personalInfo, profileImage } from "../../data/personalInfo.js";
-import "./Hero.css";
+import { motion } from 'framer-motion';
+import { FaArrowRight, FaEnvelope } from 'react-icons/fa';
+import { personalInfo, profileImage } from '../../data/personalInfo.js';
+import './Hero.css';
 
 const container = {
   hidden: {},
@@ -28,7 +28,7 @@ const item = {
 export default function Hero() {
   const go = (id) =>
     document.getElementById(id)?.scrollIntoView({
-      behavior: "smooth",
+      behavior: 'smooth',
     });
 
   return (
@@ -39,7 +39,6 @@ export default function Hero() {
       </div>
 
       <div className="container hero__inner">
-
         {/* Left Content */}
         <motion.div
           className="hero__content"
@@ -71,7 +70,7 @@ export default function Hero() {
           <motion.div variants={item} className="hero__actions">
             <motion.button
               className="btn btn-primary hero__btn"
-              onClick={() => go("projects")}
+              onClick={() => go('projects')}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
@@ -81,7 +80,7 @@ export default function Hero() {
 
             <motion.button
               className="btn btn-ghost hero__btn"
-              onClick={() => go("contact")}
+              onClick={() => go('contact')}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
@@ -95,7 +94,7 @@ export default function Hero() {
               <motion.a
                 key={id}
                 href={url}
-                target={url.startsWith("mailto:") ? undefined : "_blank"}
+                target={url.startsWith('mailto:') ? undefined : '_blank'}
                 rel="noopener noreferrer"
                 className="hero__social"
                 aria-label={label}
@@ -147,19 +146,16 @@ export default function Hero() {
                 {stat.suffix}
               </span>
 
-              <span className="stat__label">
-                {stat.label}
-              </span>
+              <span className="stat__label">{stat.label}</span>
             </motion.div>
           ))}
         </motion.div>
-
       </div>
 
       {/* Scroll Indicator */}
       <motion.button
         className="hero__scroll"
-        onClick={() => go("about")}
+        onClick={() => go('about')}
         aria-label="Scroll"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
